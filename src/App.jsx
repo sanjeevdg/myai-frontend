@@ -250,7 +250,7 @@ useEffect(() => {
             const token = await auth.currentUser.getIdToken();
 
             const response = await axios.get(
-                "${API_BASE_URL}/api/me",
+                `${API_BASE_URL}/api/me`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
@@ -308,7 +308,7 @@ const handleNewChat = () => {
             console.log("Firebase user:", auth.currentUser?.email);
             console.log("Token available:", !!token);
             const response = await axios.post(
-                "${API_BASE_URL}/api/chat",
+                `${API_BASE_URL}/api/chat`,
                 {
                     provider: provider,
                     model: selectedModel,
