@@ -62,6 +62,10 @@ import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlined";
 
 export default function App() {
 
+
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
+
 const [message, setMessage] = useState("");
 
 const [provider, setProvider] = useState("gemini");
@@ -119,7 +123,7 @@ const loadConversations = async () => {
         const token = await auth.currentUser.getIdToken();
 
         const response = await axios.get(
-            "http://localhost:8000/api/conversations",
+            `${API_BASE_URL}/api/conversations`,
             {
                 headers: {
                     Authorization: `Bearer ${token}`
@@ -143,7 +147,7 @@ const handleSelectConversation = async (chat) => {
         const token = await auth.currentUser.getIdToken();
 
         const response = await axios.get(
-            `http://localhost:8000/api/conversations/${chat.id}`,
+            `${API_BASE_URL}/api/conversations/${chat.id}`,
             {
                 headers: {
                     Authorization: `Bearer ${token}`
@@ -196,7 +200,7 @@ const handleDeleteConversation = async (chatId) => {
         const token = await auth.currentUser.getIdToken();
 
         await axios.delete(
-            `http://localhost:8000/api/conversations/${chatId}`,
+            `${API_BASE_URL}/api/conversations/${chatId}`,
             {
                 headers: {
                     Authorization: `Bearer ${token}`
@@ -246,7 +250,7 @@ useEffect(() => {
             const token = await auth.currentUser.getIdToken();
 
             const response = await axios.get(
-                "http://localhost:8000/api/me",
+                "${API_BASE_URL}/api/me",
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
@@ -304,7 +308,7 @@ const handleNewChat = () => {
             console.log("Firebase user:", auth.currentUser?.email);
             console.log("Token available:", !!token);
             const response = await axios.post(
-                "http://localhost:8000/api/chat",
+                "${API_BASE_URL}/api/chat",
                 {
                     provider: provider,
                     model: selectedModel,
